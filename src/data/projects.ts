@@ -10,6 +10,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Green Village Homestay',
+    description: 'Discover Green Village Homestay and explore its accommodation and local experiences.',
+    tags: ['Hospitality', 'Website'],
+    image: 'https://tktueigbfdpshjztxtvl.supabase.co/storage/v1/object/sign/Sandalu%20Album/One%20village.%20Many.png?token=eyJraWQiOiI0MTQwNmI4NC03NTAyLTQ4YmItYTlkNy1jOTlhNzQxYjFiOTYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTYW5kYWx1IEFsYnVtL09uZSB2aWxsYWdlLiBNYW55LnBuZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTY0NTEzOTYsImV4cCI6MTgyNzk4NzM5Nn0.NV7VO8lIWYM3H6FiOCijrmQMPeLDLVNZhND1FM_MPRM',
+    link: 'https://greenvillagehomestay.com/',
+  },
+  {
+    title: 'DGTL',
+    description: 'Explore DGTL and its digital presence.',
+    tags: ['Digital', 'Website'],
+    image: 'https://tktueigbfdpshjztxtvl.supabase.co/storage/v1/object/sign/Sandalu%20Album/DGTL.jpeg?token=eyJraWQiOiI0MTQwNmI4NC03NTAyLTQ4YmItYTlkNy1jOTlhNzQxYjFiOTYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTYW5kYWx1IEFsYnVtL0RHVEwuanBlZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTY0NTE0NTUsImV4cCI6MTgyNzk4NzQ1NX0.JCEO4bWPYZGDDe2sQGZg_wXEHc-7qpFzQH1L4IVx_Yw',
+    link: 'https://dgtl.lk/',
+  },
+  {
+    title: 'Anuradhapura Guide',
+    description: 'A guide to exploring Anuradhapura and its attractions.',
+    tags: ['Travel', 'Website'],
+    image: 'https://tktueigbfdpshjztxtvl.supabase.co/storage/v1/object/sign/Sandalu%20Album/anuradapura%20guide.jpeg?token=eyJraWQiOiI0MTQwNmI4NC03NTAyLTQ4YmItYTlkNy1jOTlhNzQxYjFiOTYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTYW5kYWx1IEFsYnVtL2FudXJhZGFwdXJhIGd1aWRlLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2NDUxNjE4LCJleHAiOjE4Mjc5ODc2MTh9.e0xUs8K06H-Tz8_JCiQepxhdZZDejcMCbZfdFiMS_eE',
+    link: 'https://anuradhapuraguide.com/',
+  },
+  {
     title: 'Dhaham Ceylone Spice',
     description: 'A responsive full-stack platform featuring a dynamic product API, sophisticated Framer Motion animations, and custom dark/light mode for a premium export brand.',
     tags: ['React', 'TypeScript', 'Express'],
@@ -30,24 +51,7 @@ export const projects: Project[] = [
     image: 'https://tktueigbfdpshjztxtvl.supabase.co/storage/v1/object/sign/Sandalu%20Album/projectsimg/Silveray.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80MTQwNmI4NC03NTAyLTQ4YmItYTlkNy1jOTlhNzQxYjFiOTYiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTYW5kYWx1IEFsYnVtL3Byb2plY3RzaW1nL1NpbHZlcmF5LmpwZWciLCJpYXQiOjE3Nzc2MzIyNjksImV4cCI6MjA5Mjk5MjI2OX0.F-HPxn0bTfCAKj9kEj-dTSWpYavdrhvz2Qnyj7-nk20',
     link: 'https://silverray.lk/',
   },
-  {
-    title: 'CoreFin: Fintech Platform',
-    description: 'End-to-end development of a regulatory-compliant financial platform processing $2B+ in annual transactions.',
-    tags: ['Fintech', 'Security', 'Node.js'],
-    image: 'https://picsum.photos/seed/case4/800/600',
-  },
-  {
-    title: 'Helix Health: Telemedicine App',
-    description: 'Designing and building a HIPAA-compliant telemedicine platform connecting patients with providers globally.',
-    tags: ['Healthcare', 'Mobile', 'HIPAA'],
-    image: 'https://picsum.photos/seed/case5/800/600',
-  },
-  {
-    title: 'Orion Retail: E-Commerce Suite',
-    description: 'Custom e-commerce platform with AI-powered recommendations that boosted conversion rates by 40%.',
-    tags: ['E-Commerce', 'AI', 'React'],
-    image: 'https://picsum.photos/seed/case6/800/600',
-  },
+
 ];
 
 // Subset shown on the home page

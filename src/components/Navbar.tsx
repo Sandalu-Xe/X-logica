@@ -59,12 +59,12 @@ export default function Navbar() {
                 to={link.to}
                 className={`text-sm font-medium transition-colors relative group px-2 py-1 ${
                   location.pathname === link.to
-                    ? 'text-black'
-                    : 'text-gray-600 hover:text-black'
+                    ? 'text-accent-blue'
+                    : 'text-gray-600 hover:text-accent-blue'
                 }`}
               >
                 {link.name}
-                <span className={`absolute -bottom-1 left-0 h-0.5 bg-black transition-all duration-300 ${
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-accent-blue transition-all duration-300 ${
                   location.pathname === link.to ? 'w-full' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
@@ -74,8 +74,8 @@ export default function Navbar() {
 
         <div className="hidden md:block">
           <Magnetic strength={0.15}>
-            <Link to="/careers" className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 transition-all active:scale-95 inline-block">
-              Book a Demo
+            <Link to="/#consultation" className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 transition-all active:scale-95 inline-block">
+              Book a Consultation
             </Link>
           </Magnetic>
         </div>
@@ -111,8 +111,8 @@ export default function Navbar() {
                     to={link.to}
                     className={`text-2xl font-bold tracking-tight transition-colors ${
                       location.pathname === link.to
-                        ? 'text-accent-sage'
-                        : 'text-premium-black hover:text-accent-sage'
+                        ? 'text-accent-blue'
+                        : 'text-premium-black hover:text-accent-blue'
                     }`}
                   >
                     {link.name}
@@ -125,8 +125,8 @@ export default function Navbar() {
                 transition={{ delay: navLinks.length * 0.1 }}
                 className="pt-4"
               >
-                <Link to="/careers" className="bg-premium-black text-white w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 active:scale-95 transition-all shadow-xl shadow-black/10">
-                  Book a Demo <ArrowRight size={20} />
+                <Link to="/#consultation" className="bg-premium-black text-white w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 active:scale-95 transition-all shadow-xl shadow-black/10">
+                  Book a Consultation <ArrowRight size={20} />
                 </Link>
               </motion.div>
             </div>

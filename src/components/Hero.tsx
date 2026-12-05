@@ -146,7 +146,7 @@ export default function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-6"
           >
             <Magnetic strength={0.1}>
-              <button className="w-full sm:w-auto bg-[#1A261A] text-white px-10 py-5 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-[#2#5378b0] transition-all active:scale-95 group shadow-xl shadow-black/5">
+              <button onClick={() => { window.location.hash = 'contact'; document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="w-full sm:w-auto bg-[#1A261A] text-white px-10 py-5 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-[#2#5378b0] transition-all active:scale-95 group shadow-xl shadow-black/5">
                 Start a Conversation <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </Magnetic>
