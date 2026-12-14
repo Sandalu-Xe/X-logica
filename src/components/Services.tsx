@@ -74,6 +74,30 @@ const itemVariants = {
   },
 };
 
+function PillarAnimation({ slug, title }: { slug: string; title: string }) {
+
+  function fullscreen(element: HTMLVideoElement) {
+    if (document.fullscreenElement === element) return;
+    const native = element as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (element.requestFullscreen && document.fullscreenEnabled) {
+      void element.requestFullscreen().catch(() => {});
+    } else {
+      native.webkitEnterFullscreen?.();
+    }
+  }
+
+  return (
+    <video width={960} height={540}
+      className="relative z-20 mt-5 w-full rounded-xl touch-manipulation"
+      src={`/animations/${slug}.mp4`} aria-label={`${title} animation. Tap or press Enter for fullscreen.`}
+      autoPlay muted playsInline tabIndex={0}
+      onClick={event => fullscreen(event.currentTarget)}
+      onKeyDown={event => { if (event.key === 'Enter') fullscreen(event.currentTarget); }}
+
+    />
+  );
+}
+
 function ServiceCard({ service, active, onSelect }: {
   service: typeof services[number];
   active: boolean;
@@ -83,7 +107,7 @@ function ServiceCard({ service, active, onSelect }: {
   return (
     <motion.div
       variants={itemVariants}
-      className="group flex flex-col items-start p-6 sm:p-10 bg-white border border-gray-100 rounded-[2.5rem] hover:shadow-[0_32px_64px_-12px_rgba(0,0,0,0.06)] transition-all duration-700 relative overflow-hidden"
+      className={`group flex flex-col items-start p-6 sm:p-10 border ${active ? 'bg-blue-50 border-blue-300' : 'bg-white border-gray-100'} rounded-[2.5rem] hover:shadow-[0_32px_64px_-12px_rgba(0,0,0,0.06)] transition-all duration-700 relative overflow-hidden`}
     >
       <div
         className={`w-16 h-16 flex items-center justify-center mb-10 relative z-10 transition-all duration-1000 ${service.blob} ${service.hover} ${service.color}`}
@@ -94,7 +118,7 @@ function ServiceCard({ service, active, onSelect }: {
         {service.icon}
       </div>
 
-      <h3 className="text-2xl font-bold text-premium-black mb-4 relative z-10 group-hover:text-accent-sage transition-colors duration-500 font-serif">
+      <h3 className="text-2xl font-bold text-premium-black mb-4 relative z-10 group-hover:text-accent-blue transition-colors duration-500 font-serif">
         {service.title}
       </h3>
       <p className="text-gray-600 text-base leading-relaxed mb-5 relative z-10 font-sans font-normal">
@@ -103,13 +127,12 @@ function ServiceCard({ service, active, onSelect }: {
 
       <h4 className="font-semibold text-premium-black">{service.category}</h4>
       <p className="mt-1 mb-6 text-gray-600 leading-relaxed">{service.benefit}</p>
-      <button type="button" aria-expanded={active} onClick={onSelect} className="mt-auto inline-flex items-center gap-3 text-sm font-bold text-premium-black group-hover:text-accent-sage transition-all after:absolute after:inset-0 after:z-[11]">
-        <span className="underline underline-offset-8 decoration-gray-300 group-hover:decoration-accent-sage transition-colors">{`${active ? 'Close' : 'Explore'} ${service.title} animation`}</span>
+      <button type="button" aria-expanded={active} onClick={onSelect} className="mt-auto inline-flex items-center gap-3 text-sm font-bold text-premium-black group-hover:text-accent-blue transition-all after:absolute after:inset-0 after:z-[11]">
+        <span className="underline underline-offset-8 decoration-gray-300 group-hover:decoration-accent-blue transition-colors">{`${active ? 'Close' : 'Explore'} ${service.title} animation`}</span>
         <ArrowRight size={18} className="translate-x-0 group-hover:translate-x-2 transition-transform duration-500" />
       </button>
       {active && (
-        <video width={960} height={540} className="relative z-20 mt-5 w-full rounded-xl" src={`/animations/${slug}.mp4`}
-          aria-label={`${service.title} animation`} autoPlay muted playsInline />
+        <PillarAnimation slug={slug} title={service.title} />
       )}
     </motion.div>
   );

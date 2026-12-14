@@ -4,8 +4,8 @@ import ContactForm from './ContactForm';
 export default function CTA() {
   return (
     <section id="contact" className="py-24 md:py-32 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-premium-black rounded-[48px] p-12 md:p-24 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6">
+        <div className="bg-premium-black rounded-3xl p-3 sm:rounded-[48px] sm:p-8 lg:p-24 relative overflow-hidden">
           {/* Background Decoration */}
 
           <motion.div

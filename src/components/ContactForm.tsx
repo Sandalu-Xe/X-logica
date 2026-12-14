@@ -5,6 +5,8 @@ import axios from 'axios';
 import { useLocation } from 'react-router-dom';
 import { itemVariants } from '../lib/animations';
 
+const fieldStyle = 'block w-full min-w-0 min-h-12 rounded-xl border border-white/20 bg-black px-3 py-3 text-base font-normal text-white caret-white placeholder:text-gray-400 [color-scheme:dark] focus:bg-white focus:text-black focus:caret-black focus:[color-scheme:light] focus:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-accent-blue autofill:shadow-[inset_0_0_0_1000px_black] autofill:[-webkit-text-fill-color:white] autofill:focus:shadow-[inset_0_0_0_1000px_white] autofill:focus:[-webkit-text-fill-color:black]';
+
 interface ContactFormProps {
   title?: React.ReactNode;
   subtitle?: string;
@@ -95,7 +97,7 @@ export default function ContactForm({
           {title}
         </h2>
         <p className="text-base md:text-lg text-gray-400 mb-6 md:mb-10 leading-relaxed max-w-md">{subtitle}</p>
-        <div className="flex flex-row items-center gap-3 relative">
+        <div className="hidden lg:flex flex-row items-center gap-3 relative">
           <button type="button" onClick={() => { setMode('contact'); setStatus('idle'); }} aria-pressed={mode === 'contact'} className={`flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 text-sm sm:text-base rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-95 group ${mode === 'contact' ? 'bg-white text-premium-black' : 'bg-transparent text-white border border-white/20 hover:bg-white/5'}`}>
             Contact Us <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </button>
@@ -113,8 +115,8 @@ export default function ContactForm({
         </div>
       </div>
 
-      <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.03] backdrop-blur-md border border-white/10 p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[32px]">
-        <div className="flex gap-2 mb-6" role="group" aria-label="Choose enquiry type">
+      <div className="bg-gradient-to-br from-white/[0.08] to-white/[0.03] backdrop-blur-md border border-white/10 min-w-0 p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[32px]">
+        <div className="grid grid-cols-2 gap-1 mb-4 sm:flex sm:gap-2 sm:mb-6" role="group" aria-label="Choose enquiry type">
           <button type="button" aria-pressed={mode === 'contact'} onClick={() => { setMode('contact'); setStatus('idle'); }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${mode === 'contact' ? 'bg-accent-blue text-white' : 'text-gray-300 hover:bg-white/10'}`}>Contact</button>
           <button type="button" aria-pressed={mode === 'consultation'} onClick={() => { setMode('consultation'); setStatus('idle'); }} className={`px-4 py-2 rounded-lg text-sm font-semibold ${mode === 'consultation' ? 'bg-accent-blue text-white' : 'text-gray-300 hover:bg-white/10'}`}>Consultation</button>
         </div>
@@ -147,7 +149,7 @@ export default function ContactForm({
                 name="name"
                 required
                 placeholder="John Doe"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-accent-blue transition-colors"
+                className={fieldStyle}
               />
             </div>
 
@@ -161,16 +163,16 @@ export default function ContactForm({
                 name="email"
                 required
                 placeholder="john@example.com"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-accent-blue transition-colors"
+                className={fieldStyle}
               />
             </div>
 
             {mode === 'consultation' && <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="space-y-2 text-sm font-bold text-gray-300 block">Preferred date<input type="date" name="date" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white [color-scheme:dark]" /></label>
-                <label className="space-y-2 text-sm font-bold text-gray-300 block">Preferred time<input type="time" name="time" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white [color-scheme:dark]" /></label>
+                <label className="space-y-2 text-sm font-bold text-gray-300 block">Preferred date<input type="date" name="date" required className={fieldStyle} /></label>
+                <label className="space-y-2 text-sm font-bold text-gray-300 block">Preferred time<input type="time" name="time" required className={fieldStyle} /></label>
               </div>
-              <label className="space-y-2 text-sm font-bold text-gray-300 block">Time zone<input name="timezone" required defaultValue={Intl.DateTimeFormat().resolvedOptions().timeZone || ''} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white" /></label>
+              <label className="space-y-2 text-sm font-bold text-gray-300 block">Time zone<input name="timezone" required defaultValue={Intl.DateTimeFormat().resolvedOptions().timeZone || ''} className={fieldStyle} /></label>
             </>}
 
             <div className="space-y-2">
@@ -183,7 +185,7 @@ export default function ContactForm({
                 name="message"
                 required
                 placeholder="Tell us about your project..."
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-accent-blue transition-colors resize-none"
+                className={fieldStyle}
               />
             </div>
 
