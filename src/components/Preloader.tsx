@@ -1,121 +1,30 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import Logo from './Logo';
 
-const sloganPart1 = "Intelligent Solutions.";
-const sloganPart2 = "Limitless Growth.";
-
-const letterVariants = {
-  hidden: { opacity: 0, y: 15, filter: 'blur(8px)' },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: {
-      delay: 0.8 + i * 0.04,
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
-
 export default function Preloader() {
+  const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={{ y: 0 }}
-      exit={{ y: '-100%' }}
-      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.1 }}
-      className="fixed inset-0 z-[10000] flex items-center justify-center bg-premium-black"
+      role="status"
+      aria-label="Loading X Logica"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduced ? 0 : 0.35 }}
+      className="fixed inset-0 z-[10000] flex items-center justify-center overflow-hidden bg-[#101216] text-white"
     >
-      {/* Subtle radial glow behind content */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.5, delay: 0.5 }}
-        className="absolute w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle, rgba(59,130,246,0.06) 0%, rgba(139,92,246,0.03) 40%, transparent 70%)',
-        } as React.CSSProperties}
-      />
-
-      <div className="relative flex flex-col items-center">
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-center"
-        >
-          <Logo light className="scale-150" />
+      <div aria-hidden="true" className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)', backgroundSize: '64px 64px', maskImage: 'radial-gradient(circle at center, black, transparent 75%)' }} />
+      <div aria-hidden="true" className="absolute h-[min(70vw,420px)] w-[min(70vw,420px)] rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="relative flex flex-col items-center px-6 text-center">
+        <motion.div aria-hidden="true" initial={reduced ? false : { scale: 0.8, opacity: 0, rotate: -20 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ duration: 0.65 }} className="relative mb-8 flex h-36 w-36 items-center justify-center sm:h-44 sm:w-44">
+          <motion.div animate={reduced ? undefined : { rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }} className="absolute inset-0 rounded-full border border-white/10 border-t-blue-400 border-r-blue-400/40" />
+          <motion.div animate={reduced ? undefined : { rotate: -360 }} transition={{ duration: 6, repeat: Infinity, ease: 'linear' }} className="absolute inset-4 rounded-full border border-dashed border-blue-400/30" />
+          <div className="h-3 w-3 rounded-full bg-blue-400 shadow-[0_0_28px_8px_rgba(59,130,246,0.55)]" />
         </motion.div>
-
-        {/* Progress bar */}
-        <div className="mt-4 w-48 h-[1px] bg-white/10 relative overflow-hidden">
-          <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: '100%' }}
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-            className="absolute inset-0 bg-accent-blue"
-          />
-        </div>
-
-        {/* Slogan */}
-        <div className="mt-8 flex flex-col items-center gap-1">
-          {/* "Intelligent Solutions." */}
-          <div className="flex overflow-hidden">
-            {sloganPart1.split('').map((char, i) => (
-              <motion.span
-                key={`p1-${i}`}
-                custom={i}
-                variants={letterVariants}
-                initial="hidden"
-                animate="visible"
-                className="text-[13px] tracking-[0.3em] uppercase font-medium"
-                style={{
-                  color: 'rgba(255,255,255,0.5)',
-                  display: 'inline-block',
-                  whiteSpace: 'pre',
-                } as React.CSSProperties}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-
-          {/* "Limitless Growth." with gradient */}
-          <div className="flex overflow-hidden">
-            {sloganPart2.split('').map((char, i) => (
-              <motion.span
-                key={`p2-${i}`}
-                custom={sloganPart1.length + i}
-                variants={letterVariants}
-                initial="hidden"
-                animate="visible"
-                className="text-[13px] tracking-[0.3em] uppercase font-bold"
-                style={{
-                  background: 'linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  display: 'inline-block',
-                  whiteSpace: 'pre',
-                } as React.CSSProperties}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </div>
-
-          {/* Subtle glow line under slogan */}
-          <motion.div
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={{ opacity: 1, scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 1.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 h-[1px] w-32"
-            style={{
-              background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.4), rgba(139,92,246,0.4), transparent)',
-            } as React.CSSProperties}
-          />
+        <motion.div initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}><Logo light className="scale-125" /></motion.div>
+        <motion.p initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : 0.2 }} className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-blue-300 sm:text-sm">Ideas in motion</motion.p>
+        <p className="mt-3 text-sm text-gray-400">Building what comes next.</p>
+        <div aria-hidden="true" className="mt-8 h-0.5 w-40 overflow-hidden rounded-full bg-white/10">
+          <motion.div initial={reduced ? { scaleX: 1 } : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.3, ease: 'easeInOut' }} className="h-full origin-left bg-blue-400" />
         </div>
       </div>
     </motion.div>

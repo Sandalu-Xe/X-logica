@@ -12,7 +12,7 @@ const values = [
   {
     icon: <Target size={28} strokeWidth={1.5} />,
     title: 'Mission',
-    description: 'To empower businesses worldwide with intelligent, scalable web and AI solutions that drive measurable growth and innovation.',
+    description: 'To understand real business challenges and deliver practical, accessible and intelligent technology solutions that improve business performance and customer experiences.',
     bgColor: 'bg-white border border-gray-100',
     textColor: 'text-[#1a365d]',
     blobClass: 'rounded-[40%_60%_40%_60%_/_60%_40%_60%_40%]',
@@ -21,7 +21,7 @@ const values = [
   {
     icon: <Eye size={28} strokeWidth={1.5} />,
     title: 'Vision',
-    description: 'To be the global standard for premium website development, web applications, and AI solutions, setting benchmarks in quality, reliability, and client satisfaction.',
+    description: 'To empower businesses of every size to grow and compete in a technology-driven world.',
     bgColor: 'bg-white border border-gray-100',
     textColor: 'text-[#5c3d2e]',
     blobClass: 'rounded-[65%_35%_76%_24%_/_47%_70%_30%_53%]',

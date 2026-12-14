@@ -12,7 +12,7 @@ export default function MainLayout() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3500);
+    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1600);
     return () => clearTimeout(timer);
   }, []);
 
