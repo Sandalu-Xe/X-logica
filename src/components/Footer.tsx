@@ -3,8 +3,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
-import { faFacebook, faGithub, faInstagram, faLinkedin, faWhatsapp, faXTwitter } from '@fortawesome/free-brands-svg-icons';
-import { HandDrawnMail } from './HandDrawnIcons';
+import { faFacebook, faGithub, faInstagram, faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 const footerLinks = {
   Company: [
@@ -28,12 +27,11 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { brand: faInstagram, href: "https://www.instagram.com/xlogica.tech", title: "Instagram" },
-  { brand: faFacebook, href: "https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr", title: "Facebook" },
-  { brand: faXTwitter,   href: "https://x.com/ThushanE37321",                      title: "X (Twitter)" },
-  { brand: faLinkedin,  href: "https://www.linkedin.com/company/xlogica/",         title: "LinkedIn"    },
-  { brand: faGithub,    href: "https://github.com/Sandalu-Xe",                    title: "GitHub"      },
-  { brand: faWhatsapp,  href: "https://wa.me/94770037291",                         title: "WhatsApp"    },
+  { brand: faInstagram, color: "url(#footer-instagram)", href: "https://www.instagram.com/xlogica.tech", title: "Instagram" },
+  { brand: faFacebook, color: "#1877F2", href: "https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr", title: "Facebook" },
+  { brand: faLinkedin, color: "#0A66C2",  href: "https://www.linkedin.com/company/xlogica/",         title: "LinkedIn"    },
+  { brand: faGithub, color: "#FFFFFF",    href: "https://github.com/Sandalu-Xe",                    title: "GitHub"      },
+  { brand: faWhatsapp, color: "#25D366",  href: "https://wa.me/94770037291",                         title: "WhatsApp"    },
 ];
 
 export default function Footer() {
@@ -57,14 +55,7 @@ export default function Footer() {
               Helping businesses grow through software, AI and automation.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:info.xlogica@gmail.com"
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all duration-300 text-gray-400 hover:text-white"
-                title="Email Us"
-              >
-                <HandDrawnMail />
-              </a>
-              {socialLinks.map(({ brand, href, title }) => (
+              {socialLinks.map(({ brand, color, href, title }) => (
                 <a
                   key={title}
                   href={href}
@@ -74,7 +65,17 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all duration-300 text-gray-400 hover:text-white"
                 >
-                  <svg aria-hidden="true" className="h-5 w-5" viewBox={`0 0 ${brand.icon[0]} ${brand.icon[1]}`} fill="currentColor">
+                  <svg aria-hidden="true" className="h-6 w-6" viewBox={`0 0 ${brand.icon[0]} ${brand.icon[1]}`} fill={color}>
+                    {brand === faInstagram && (
+                      <defs>
+                        <linearGradient id="footer-instagram" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop stopColor="#FFDC80" />
+                          <stop offset=".3" stopColor="#F77737" />
+                          <stop offset=".6" stopColor="#E1306C" />
+                          <stop offset="1" stopColor="#833AB4" />
+                        </linearGradient>
+                      </defs>
+                    )}
                     {[brand.icon[4]].flat().map(path => <path key={path} d={path} />)}
                   </svg>
                 </a>
