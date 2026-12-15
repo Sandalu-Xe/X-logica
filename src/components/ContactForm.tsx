@@ -1,3 +1,4 @@
+import { apiBase } from '../lib/api';
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Mail, User, MessageSquare, ArrowRight, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
@@ -52,12 +53,8 @@ export default function ContactForm({
 
     try {
       // Normalize API URL to handle trailing slashes and ensure it points to the correct server
-      let API_URL = import.meta.env.VITE_API_URL || 'https://x-logica-server.onrender.com';
-      if (API_URL.endsWith('/')) {
-        API_URL = API_URL.slice(0, -1);
-      }
 
-      const response = await axios.post(`${API_URL}/api/contact`, data, {
+      const response = await axios.post(`${apiBase}/api/contact`, data, {
         timeout: 60000, // 60s timeout to handle Render cold starts
         headers: { 'Content-Type': 'application/json' }
       });

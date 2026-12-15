@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "build:worker": "vite build --mode worker",
+    "deploy:worker": "npx wrangler@4 deploy"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
