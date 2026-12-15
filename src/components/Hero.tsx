@@ -138,7 +138,7 @@ export default function Hero() {
             variants={itemVariants}
             className="text-lg md:text-2xl text-black-500 mb-12 leading-relaxed max-w-3xl mx-auto font-medium"
           >
-            We blend technical precision with a human touch to build websites, web applications, and AI solutions that feel as natural as they are powerful.
+            We help businesses grow through software, AI and automation, blending technical precision with a human touch to build tools that feel natural to use.
           </motion.p>
 
           <motion.div

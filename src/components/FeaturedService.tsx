@@ -1,14 +1,8 @@
+import { businessSolutions } from '../data/businessSolutions';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight } from 'lucide-react';
 
-const features = [
-  'Real-time data visualization and analytics',
-  'Seamless integration with your existing stack',
-  'Advanced security and role-based access control',
-  'Customizable dashboards and reporting tools',
-  'Mobile-first responsive design for all devices',
-];
 
 export default function FeaturedProduct() {
   return (
@@ -21,17 +15,16 @@ export default function FeaturedProduct() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: false, margin: "-100px" }}
           >
-            <span className="text-3xl font-hand text-accent-violet mb-6 block">Featured Service</span>
+            <span className="text-3xl font-hand text-accent-violet mb-6 block">{businessSolutions.subtitle}</span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-premium-black mb-8 leading-tight">
-              Xlogica - Nexus Insights: <br /> Expert Digital Solutions
+              {businessSolutions.title}
             </h2>
             <p className="text-lg text-gray-500 mb-10 leading-relaxed">
-              Our flagship service provides a unified platform for managing your entire digital ecosystem.
-              Built with performance and strategy at its core, Nexus Insights helps you make data-driven decisions faster.
+              {businessSolutions.introduction}
             </p>
 
             <ul className="space-y-4 mb-10">
-              {features.map((feature, index) => (
+              {businessSolutions.features.map(([label, detail], index) => (
                 <motion.li
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
@@ -43,7 +36,7 @@ export default function FeaturedProduct() {
                   <div className="w-6 h-6 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue">
                     <Check size={14} strokeWidth={3} />
                   </div>
-                  {feature}
+                  <span><strong>{label}</strong> — {detail}</span>
                 </motion.li>
               ))}
             </ul>

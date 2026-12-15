@@ -1,20 +1,7 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# XLOGICA
 
-# Run and deploy your AI Studio app
+The website for xlogica.tech, built with React and Vite.
 
-This contains everything you need to run your app locally.
+Run locally with `npm ci` and `npm run dev -- --port 3001`. Run `npm run lint` to check TypeScript and `npm run build:worker` to build the Cloudflare site. Deploy with `npm run deploy:worker` from an authenticated Cloudflare account.
 
-View your app in AI Studio: https://ai.studio/apps/bea84a79-29c8-4cbd-b316-a95fa86fed59
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The Worker forwards contact, consultation and job application submissions to the Render backend. Configure email and AI credentials on the backend. Frontend configuration is documented in `.env.example`.

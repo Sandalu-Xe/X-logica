@@ -86,7 +86,7 @@ export default function AboutPage() {
         badge="About Xlogica"
         centered
         title={<>Building the <span className="text-accent-blue">Future</span> of Web & AI Solutions</>}
-        description="We're a team of passionate engineers, designers, and strategists dedicated to crafting exceptional web, UI/UX, and AI solutions that help businesses thrive in the digital age."
+        description="Our engineers, designers and strategists help businesses grow through software, AI and automation."
       />
 
       {/* Brand Illustration Section */}

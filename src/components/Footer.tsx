@@ -21,8 +21,8 @@ const footerLinks = {
     { name: 'Premium Websites', to: '/solutions' },
     { name: 'Web Applications', to: '/solutions' },
     { name: 'Mobile Application Developments', to: '/solutions' },
-    { name: 'AI & Chatbots', to: '/solutions' },
-    { name: 'UI/UX Design', to: '/solutions' },
+    { name: 'Applied AI', to: '/solutions' },
+    { name: 'Workflow Automation', to: '/solutions' },
   ],
   Support: [
     { name: 'Help Center', to: '/about' },
@@ -57,7 +57,7 @@ export default function Footer() {
               <Logo light />
             </Link>
             <p className="text-gray-400 text-lg leading-relaxed max-w-sm mb-10">
-              Empowering businesses with premium website development, web applications, UI/UX design, and AI solutions like custom chatbots.
+              Helping businesses grow through software, AI and automation.
             </p>
             <div className="flex items-center gap-4">
               <a

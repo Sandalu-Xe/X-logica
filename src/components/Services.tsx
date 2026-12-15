@@ -128,7 +128,7 @@ function ServiceCard({ service, active, onSelect }: {
       <h4 className="font-semibold text-premium-black">{service.category}</h4>
       <p className="mt-1 mb-6 text-gray-600 leading-relaxed">{service.benefit}</p>
       <button type="button" aria-expanded={active} onClick={onSelect} className="mt-auto inline-flex items-center gap-3 text-sm font-bold text-premium-black group-hover:text-accent-blue transition-all after:absolute after:inset-0 after:z-[11]">
-        <span className="underline underline-offset-8 decoration-gray-300 group-hover:decoration-accent-blue transition-colors">{`${active ? 'Close' : 'Explore'} ${service.title} animation`}</span>
+        <span className="underline underline-offset-8 decoration-gray-300 group-hover:decoration-accent-blue transition-colors">{`${active ? 'Close' : 'Explore'} ${service.title}`}</span>
         <ArrowRight size={18} className="translate-x-0 group-hover:translate-x-2 transition-transform duration-500" />
       </button>
       {active && (

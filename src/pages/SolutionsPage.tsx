@@ -7,8 +7,8 @@ import { containerVariants, itemVariants, EASE } from '../lib/animations';
 const services = [
   { icon: <Globe size={28} strokeWidth={1.5} />, title: 'Premium Website Development', description: 'Stunning, high-performance websites tailored to elevate your brand presence and drive conversions.', color: 'bg-white text-blue-600 border border-gray-100' },
   { icon: <Code size={28} strokeWidth={1.5} />, title: 'Web Application Development', description: 'Robust, scalable, and secure web applications built to streamline your business operations.', color: 'bg-white text-purple-600 border border-gray-100' },
-  { icon: <Cpu size={28} strokeWidth={1.5} />, title: 'AI Solutions & Chatbots', description: 'Intelligent AI-driven products, including custom chatbots, to automate tasks and enhance customer experience.', color: 'bg-white text-green-600 border border-gray-100' },
-  { icon: <Layout size={28} strokeWidth={1.5} />, title: 'UI/UX Design Services', description: 'Intuitive and engaging user interfaces designed to provide seamless and memorable user experiences.', color: 'bg-white text-orange-600 border border-gray-100' },
+  { icon: <Cpu size={28} strokeWidth={1.5} />, title: 'Applied AI', description: 'Help teams find answers in business data and make informed decisions with AI.', color: 'bg-white text-green-600 border border-gray-100' },
+  { icon: <Layout size={28} strokeWidth={1.5} />, title: 'Workflow Automation', description: 'Connect your business systems to automate reminders, reports and routine tasks.', color: 'bg-white text-orange-600 border border-gray-100' },
   { icon: <Smartphone size={28} strokeWidth={1.5} />, title: 'Mobile App Development', description: 'High-performance, cross-platform mobile applications built seamlessly with modern technologies.', color: 'bg-white text-teal-600 border border-gray-100' },
 ];
 

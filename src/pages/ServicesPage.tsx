@@ -1,3 +1,4 @@
+import { businessSolutions } from '../data/businessSolutions';
 import { motion } from 'motion/react';
 import { Check, ArrowRight, Globe, Layout, Bot, PenTool, Smartphone, Lightbulb } from 'lucide-react';
 import Magnetic from '../components/Magnetic';
@@ -6,13 +7,6 @@ import { containerVariants, itemVariants, EASE } from '../lib/animations';
 
 // --- Data ---
 
-const features = [
-  'Real-time data visualization and analytics',
-  'Seamless integration with your existing stack',
-  'Advanced security and role-based access control',
-  'Customizable dashboards and reporting tools',
-  'Mobile-first responsive design for all devices',
-];
 
 const services = [
   {
@@ -35,8 +29,8 @@ const services = [
   },
   {
     icon: <Bot size={28} strokeWidth={1.5} />,
-    title: 'AI Solutions & Chatbots',
-    description: 'Intelligent AI integrations and custom chatbots to automate workflows, enhance customer support, and unlock new insights.',
+    title: 'Applied AI',
+    description: 'Help teams find answers in business data and make informed decisions with AI.',
     color: 'bg-white text-green-600 border border-gray-100',
     tag: 'AI',
     blob: 'rounded-[40%_60%_40%_60%_/_60%_40%_60%_40%]',
@@ -44,10 +38,10 @@ const services = [
   },
   {
     icon: <PenTool size={28} strokeWidth={1.5} />,
-    title: 'UI/UX Design Services',
-    description: 'User-centric design solutions that combine beautiful aesthetics with intuitive navigation to delight your audience.',
+    title: 'Workflow Automation',
+    description: 'Connect your business systems to automate reminders, reports and routine tasks.',
     color: 'bg-white text-violet-600 border border-gray-100',
-    tag: 'Design',
+    tag: 'Automation',
     blob: 'rounded-[30%_70%_70%_30%_/_50%_50%_50%_50%]',
     hover: 'group-hover:rotate-6'
   },
@@ -134,15 +128,15 @@ export default function ServicesPage() {
               transition={{ duration: 1, ease: EASE }}
               viewport={{ once: false, margin: '-100px' }}
             >
-              <span className="text-3xl font-hand text-accent-violet mb-6 block">Featured Service</span>
+              <span className="text-3xl font-hand text-accent-violet mb-6 block">{businessSolutions.subtitle}</span>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-premium-black mb-8 leading-tight">
-                Xlogica - Nexus Dashboard: <br /> Insight at Your Fingertips
+                {businessSolutions.title}
               </h2>
               <p className="text-lg text-gray-500 mb-10 leading-relaxed">
-                Our flagship service provides a unified platform for managing your entire digital ecosystem. Built with performance and security at its core, Nexus Dashboard helps you make data-driven decisions faster.
+                {businessSolutions.introduction}
               </p>
               <ul className="space-y-4 mb-10">
-                {features.map((feature, i) => (
+                {businessSolutions.features.map(([label, detail], i) => (
                   <motion.li
                     key={i}
                     initial={{ opacity: 0, x: -20 }}
@@ -154,7 +148,7 @@ export default function ServicesPage() {
                     <div className="w-6 h-6 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue">
                       <Check size={14} strokeWidth={3} />
                     </div>
-                    {feature}
+                    <span><strong>{label}</strong> — {detail}</span>
                   </motion.li>
                 ))}
               </ul>
