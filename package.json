@@ -13,6 +13,7 @@
     "deploy:worker": "npx wrangler@4 deploy"
   },
   "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
     "axios": "^1.16.0",

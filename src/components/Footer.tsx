@@ -3,13 +3,8 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
-import {
-  HandDrawnTwitter,
-  HandDrawnLinkedin,
-  HandDrawnGithub,
-  HandDrawnWhatsapp,
-  HandDrawnMail
-} from './HandDrawnIcons';
+import { faFacebook, faGithub, faInstagram, faLinkedin, faWhatsapp, faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import { HandDrawnMail } from './HandDrawnIcons';
 
 const footerLinks = {
   Company: [
@@ -33,10 +28,12 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { Icon: HandDrawnTwitter,   href: "https://x.com/ThushanE37321",                      title: "X (Twitter)" },
-  { Icon: HandDrawnLinkedin,  href: "https://www.linkedin.com/company/xlogica/",         title: "LinkedIn"    },
-  { Icon: HandDrawnGithub,    href: "https://github.com/Sandalu-Xe",                    title: "GitHub"      },
-  { Icon: HandDrawnWhatsapp,  href: "https://wa.me/94770037291",                         title: "WhatsApp"    },
+  { brand: faInstagram, href: "https://www.instagram.com/xlogica.tech", title: "Instagram" },
+  { brand: faFacebook, href: "https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr", title: "Facebook" },
+  { brand: faXTwitter,   href: "https://x.com/ThushanE37321",                      title: "X (Twitter)" },
+  { brand: faLinkedin,  href: "https://www.linkedin.com/company/xlogica/",         title: "LinkedIn"    },
+  { brand: faGithub,    href: "https://github.com/Sandalu-Xe",                    title: "GitHub"      },
+  { brand: faWhatsapp,  href: "https://wa.me/94770037291",                         title: "WhatsApp"    },
 ];
 
 export default function Footer() {
@@ -59,7 +56,7 @@ export default function Footer() {
             <p className="text-gray-400 text-lg leading-relaxed max-w-sm mb-10">
               Helping businesses grow through software, AI and automation.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="mailto:info.xlogica@gmail.com"
                 className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all duration-300 text-gray-400 hover:text-white"
@@ -67,16 +64,19 @@ export default function Footer() {
               >
                 <HandDrawnMail />
               </a>
-              {socialLinks.map(({ Icon, href, title }, index) => (
+              {socialLinks.map(({ brand, href, title }) => (
                 <a
-                  key={index}
+                  key={title}
                   href={href}
                   title={title}
+                  aria-label={title}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all duration-300 text-gray-400 hover:text-white"
                 >
-                  <Icon />
+                  <svg aria-hidden="true" className="h-5 w-5" viewBox={`0 0 ${brand.icon[0]} ${brand.icon[1]}`} fill="currentColor">
+                    {[brand.icon[4]].flat().map(path => <path key={path} d={path} />)}
+                  </svg>
                 </a>
               ))}
             </div>
