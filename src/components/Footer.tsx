@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Logo from './Logo';
-import { faFacebook, faGithub, faInstagram, faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { faFacebook, faGithub, faInstagram, faLinkedin, faTiktok, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 const footerLinks = {
   Company: [
@@ -27,6 +27,7 @@ const footerLinks = {
 };
 
 const socialLinks = [
+  { brand: faTiktok, color: "#FFFFFF", href: "https://www.tiktok.com/@xlogica.tech", title: "TikTok" },
   { brand: faInstagram, color: "url(#footer-instagram)", href: "https://www.instagram.com/xlogica.tech", title: "Instagram" },
   { brand: faFacebook, color: "#1877F2", href: "https://www.facebook.com/share/1ChbmVignv/?mibextid=wwXIfr", title: "Facebook" },
   { brand: faLinkedin, color: "#0A66C2",  href: "https://www.linkedin.com/company/xlogica/",         title: "LinkedIn"    },
@@ -65,7 +66,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all duration-300 text-gray-400 hover:text-white"
                 >
-                  <svg aria-hidden="true" className="h-6 w-6" viewBox={`0 0 ${brand.icon[0]} ${brand.icon[1]}`} fill={color}>
+                  <svg aria-hidden="true" className="h-6 w-6" viewBox={brand === faTiktok ? `-16 -12 ${brand.icon[0] + 32} ${brand.icon[1] + 24}` : `0 0 ${brand.icon[0]} ${brand.icon[1]}`} fill={color}>
                     {brand === faInstagram && (
                       <defs>
                         <linearGradient id="footer-instagram" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -75,6 +76,12 @@ export default function Footer() {
                           <stop offset="1" stopColor="#833AB4" />
                         </linearGradient>
                       </defs>
+                    )}
+                    {brand === faTiktok && typeof brand.icon[4] === 'string' && (
+                      <g>
+                        <path d={brand.icon[4]} fill="#25F4EE" transform="translate(-16 -12)" />
+                        <path d={brand.icon[4]} fill="#FE2C55" transform="translate(16 12)" />
+                      </g>
                     )}
                     {[brand.icon[4]].flat().map(path => <path key={path} d={path} />)}
                   </svg>
@@ -128,7 +135,7 @@ export default function Footer() {
           </p>
           <div className="flex flex-col items-center md:items-end gap-2">
             <div className="font-hand text-2xl text-gray-400 ">
-              Websites design & developed by <span className="text-blue-500">Sandalu</span> for the digital world
+              Websites design & developed by <a href="https://sandaluu.com" className="text-blue-500 hover:underline focus-visible:underline">Sandalu</a> for the digital world
             </div>
           </div>
         </motion.div>
